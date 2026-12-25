@@ -127,6 +127,7 @@ Le projet suit les quatre étapes demandées : écrire un contrat vulnérable, �
 Tout s'exécute sur le réseau local de Hardhat. Aucun contrat n'a été déployé sur un réseau public, et les scripts refusent de démarrer si l'identifiant de chaîne n'est pas 31337.
 
 \begin{table}[H]\centering
+\renewcommand{\arraystretch}{1}%
 \begin{tabular}{|l|l|}
 \hline
 \textbf{Outil} & \textbf{Version} \\ \hline
@@ -152,19 +153,12 @@ L'attaquant procède en trois temps :
 \item il envoie sa propre transaction avec une priorité plus élevée.
 \end{enumerate}
 
+\enlargethispage{1\baselineskip}
 \subsection{Attaque sandwich}
 Sur une plateforme d'échange, l'attaquant peut encadrer la victime. Il achète avant elle, ce qui fait monter le prix, puis revend juste après.
 
 \begin{figure}[H]\centering
-\begin{tikzpicture}[
-  tx/.style={draw,black,thick,minimum width=4.1cm,minimum height=1.5cm,align=center},
-  fl/.style={-{Stealth},black,thick}]
-\node[tx] (a) at (0,0) {\textbf{1. Bot : achat}\\priorité 7 gwei};
-\node[tx] (b) at (5.2,0) {\textbf{2. Victime : achat}\\priorité 2 gwei};
-\node[tx] (c) at (10.4,0) {\textbf{3. Bot : revente}\\priorité 1 gwei};
-\draw[fl] (a) -- (b);
-\draw[fl] (b) -- (c);
-\end{tikzpicture}
+\includegraphics[width=0.75\linewidth]{captures/01-schema-sandwich.png}
 \caption{Ordre des transactions dans le bloc pendant une attaque sandwich}
 \end{figure}
 
