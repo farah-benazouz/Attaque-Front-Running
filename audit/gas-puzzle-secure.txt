@@ -1,0 +1,49 @@
+Commande : npx hardhat test --grep PuzzleSecure  (avec REPORT_GAS=true)
+
+
+  Puzzle - attaques et cas limites
+    Attaque front-running
+      ✔ échoue sur PuzzleSecure, même quand le bot passe avant (54ms)
+      ✔ échoue sur PuzzleSecure avec un commit et un reveal du bot dans le même bloc
+      ✔ LIMITE : réussit sur PuzzleSecure si le reveal de la victime reste bloqué
+    PuzzleSecure - fonctionnement et cas limites
+      ✔ paie la récompense après un commit puis un reveal
+      ✔ refuse un reveal trop tôt, dans le même bloc que le commit
+      ✔ refuse un mauvais salt
+      ✔ refuse un reveal sans commit
+      ✔ refuse une mauvaise solution
+      ✔ refuse une double réclamation, et tout nouveau commit
+      ✔ refuse un déploiement avec une récompense nulle
+
+
+  10 passing (154ms)
+
+·············································································································
+|  Solidity and Network Configuration                                                                       │
+························|·················|···············|·················|································
+|  Solidity: 0.8.28     ·  Optim: false   ·  Runs: 200    ·  viaIR: false   ·     Block: 60,000,000 gas     │
+························|·················|···············|·················|································
+|  Methods                                                                                                  │
+························|·················|···············|·················|················|···············
+|  Contracts / Methods  ·  Min            ·  Max          ·  Avg            ·  # calls       ·  usd (avg)   │
+························|·················|···············|·················|················|···············
+|  PuzzleSecure         ·                                                                                   │
+························|·················|···············|·················|················|···············
+|      commit           ·         70,158  ·       70,170  ·         70,169  ·            12  ·           -  │
+························|·················|···············|·················|················|···············
+|      reveal           ·         27,641  ·       60,016  ·         45,526  ·            13  ·           -  │
+························|·················|···············|·················|················|···············
+|  Deployments                            ·                                 ·  % of limit    ·              │
+························|·················|···············|·················|················|···············
+|  PuzzleSecure         ·              -  ·            -  ·        757,595  ·         1.3 %  ·           -  │
+························|·················|···············|·················|················|···············
+|  Key                                                                                                      │
+·············································································································
+|  ◯  Execution gas for this method does not include intrinsic gas overhead                                 │
+·············································································································
+|  △  Cost was non-zero but below the precision setting for the currency display (see options)              │
+·············································································································
+|  Toolchain:  hardhat                                                                                      │
+·············································································································
+
+Code de sortie : 0

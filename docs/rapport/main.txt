@@ -1,0 +1,550 @@
+% Rapport du projet 3 : Attaque Front-Running
+% À compiler avec XeLaTeX (Overleaf : Menu > Compiler > XeLaTeX)
+\documentclass[11pt,a4paper]{article}
+
+% ----- Informations de la page de garde -----
+\newcommand{\etudiants}{Farah Ben Azouz\\Mariem Benmabrouk}
+\newcommand{\module}{Module : Blockchain}
+\newcommand{\enseignant}{Rim Farhat}
+\newcommand{\annee}{2026/2027}
+
+% ----- Mise en page et polices : texte en noir, couleurs sur la page de garde -----
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{fontspec}
+% Calibri si ses fichiers .ttf sont ajoutés au projet, sinon Carlito (mêmes dimensions)
+\IfFileExists{calibri.ttf}{%
+  \setmainfont{calibri}[Path=./, Extension=.ttf,
+    BoldFont=calibrib, ItalicFont=calibrii, BoldItalicFont=calibriz]}{%
+  \setmainfont{Carlito}[Extension=.ttf, UprightFont=*-Regular,
+    BoldFont=*-Bold, ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]}
+\setmonofont{DejaVuSansMono}[Extension=.ttf, Scale=0.8,
+  BoldFont=*-Bold, ItalicFont=*-Oblique, BoldItalicFont=*-BoldOblique]
+\usepackage[french]{babel}
+\usepackage{tabularx,array,graphicx,float,enumitem,fancyhdr,caption}
+\usepackage{fvextra}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+% Couleurs relevées dans le logo TEK-UP
+\definecolor{tekmarine}{HTML}{231161}
+\definecolor{tekbleu}{HTML}{0047BA}
+\definecolor{tekindigo}{HTML}{455CC7}
+\definecolor{tekciel}{HTML}{78BCE8}
+\definecolor{tekcyan}{HTML}{57C1E8}
+\definecolor{tekpale}{HTML}{A7C5EE}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{pdftitle={Attaque Front-Running},pdflang={fr}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\headheight}{15pt}
+\renewcommand{\arraystretch}{1.2}
+\setlist{nosep,leftmargin=1.4em}
+\captionsetup{font=small,labelfont=bf}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Attaque Front-Running}
+\rhead{\nouppercase{\leftmark}}
+\cfoot{\thepage}
+
+% Code et sorties de terminal
+\fvset{fontsize=\footnotesize,frame=single,breaklines=true,breakanywhere=true}
+% Ajoute une capture seulement si le fichier existe dans le dossier captures
+\newcommand{\capture}[3][\linewidth]{% largeur (facultative), fichier, légende
+  \IfFileExists{captures/#2}{%
+    \begin{figure}[H]\centering
+    \includegraphics[width=#1,height=0.8\textheight,keepaspectratio]{captures/#2}
+    \caption{#3}\end{figure}}{}}
+
+\begin{document}
+
+% ----- Page de garde, aux couleurs du logo TEK-UP -----
+\begin{titlepage}
+\begin{tikzpicture}[remember picture,overlay]
+% Mosaïque en haut à droite, inspirée du logo (colonne, ligne, couleur)
+\foreach \c/\l/\couleur in {
+  0/0/tekmarine,1/0/tekbleu,2/0/tekindigo,3/0/tekciel,4/0/tekpale,
+  0/1/tekbleu,1/1/tekindigo,2/1/tekcyan,3/1/tekpale,
+  0/2/tekindigo,1/2/tekciel,2/2/tekpale,
+  0/3/tekcyan,1/3/tekpale,0/4/tekpale}
+  \fill[\couleur] ([xshift=-\c*1.15cm,yshift=-\l*1.15cm]current page.north east) rectangle ++(-1.1,-1.1);
+% Mosaïque en bas à gauche
+\foreach \c/\l/\couleur in {
+  0/0/tekmarine,1/0/tekindigo,2/0/tekbleu,3/0/tekciel,4/0/tekpale,
+  0/1/tekbleu,1/1/tekcyan,2/1/tekpale,0/2/tekciel,1/2/tekpale,0/3/tekpale}
+  \fill[\couleur] ([xshift=\c*1.15cm,yshift=\l*1.15cm]current page.south west) rectangle ++(1.1,1.1);
+% Logo
+\node[anchor=north west] at ([xshift=2cm,yshift=-1.8cm]current page.north west)
+  {\includegraphics[width=8.2cm]{logo-tekup.pdf}};
+\node[anchor=north west,text=tekmarine,font=\large] at ([xshift=2.1cm,yshift=-5.4cm]current page.north west) {\module};
+% Bandeau du titre
+\fill[tekmarine] ([yshift=-9.2cm]current page.north west) rectangle ([yshift=-16.4cm]current page.north east);
+\fill[tekcyan] ([yshift=-16.4cm]current page.north west) rectangle ([yshift=-16.65cm]current page.north east);
+\node[anchor=west,text=tekpale,font=\Large] at ([xshift=2.1cm,yshift=-10.5cm]current page.north west) {RAPPORT DE PROJET 3};
+\node[anchor=west,text=white,font=\fontsize{36}{42}\selectfont\bfseries] at ([xshift=2.1cm,yshift=-12.5cm]current page.north west) {Attaque Front-Running};
+\node[anchor=west,text=white,font=\Large] at ([xshift=2.1cm,yshift=-14.6cm]current page.north west) {Démonstration, correction et audit de smart contracts};
+% Informations
+\node[anchor=north west,align=left,font=\large] at ([xshift=2.1cm,yshift=-18cm]current page.north west)
+  {\textcolor{tekbleu}{\textbf{Réalisé par}}\\[4pt]\etudiants};
+\node[anchor=north west,align=left,font=\large] at ([xshift=11.5cm,yshift=-18cm]current page.north west)
+  {\textcolor{tekbleu}{\textbf{Enseignant}}\\[4pt]\enseignant};
+\node[anchor=north west,align=left,font=\large] at ([xshift=11.5cm,yshift=-20.6cm]current page.north west)
+  {\textcolor{tekbleu}{\textbf{Année universitaire}}\\[4pt]\annee};
+\end{tikzpicture}
+\end{titlepage}
+
+% ----- Tables -----
+{\setlength{\parskip}{0pt}\tableofcontents}
+\newpage
+{\setlength{\parskip}{0pt}\listoffigures}
+\newpage
+
+% ----- Introduction générale -----
+\section*{Introduction générale}
+\addcontentsline{toc}{section}{Introduction générale}
+\markboth{Introduction générale}{Introduction générale}
+
+La finance décentralisée, ou DeFi, permet d'échanger des actifs grâce à des smart contracts, sans intermédiaire. Ces programmes sont publics, et les transactions qui les appellent le sont aussi, avant même leur exécution.
+
+Cette transparence crée un risque particulier. Une personne peut observer une transaction en attente, comprendre son effet, puis payer plus de frais pour passer avant elle. Cette attaque s'appelle le \textit{front-running}. Elle ne demande pas de casser un mot de passe ni de trouver une erreur de calcul : il suffit de profiter de l'ordre des transactions.
+
+Ce projet cherche à répondre à deux questions :
+\begin{itemize}
+\item Comment un attaquant exploite-t-il l'ordre des transactions ?
+\item Quelles protections fonctionnent vraiment, et quelles sont leurs limites ?
+\end{itemize}
+
+Pour y répondre, nous avons écrit deux contrats vulnérables : un puzzle avec récompense et une petite plateforme d'échange. Nous les avons attaqués en local, corrigés, testés, puis audités.
+
+Le rapport suit cette démarche. Il présente d'abord le cadre du projet et le principe de l'attaque, puis les contrats vulnérables et la démonstration. Il décrit ensuite les versions sécurisées, les tests et l'audit. Il se termine par les limites, la conclusion et un résumé.
+\newpage
+
+\section{Cadre du projet}
+\subsection{Objectifs}
+Le projet suit les quatre étapes demandées : écrire un contrat vulnérable, écrire un script d'attaque, démontrer l'attaque, puis implémenter une version sécurisée. Un audit complète ce travail.
+
+\subsection{Environnement}
+Tout s'exécute sur le réseau local de Hardhat. Aucun contrat n'a été déployé sur un réseau public, et les scripts refusent de démarrer si l'identifiant de chaîne n'est pas 31337.
+
+\begin{table}[H]\centering
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Outil} & \textbf{Version} \\ \hline
+Solidity & 0.8.28 (EVM Cancun) \\ \hline
+Hardhat & 2.30.0 \\ \hline
+ethers & 6.17.0 \\ \hline
+OpenZeppelin Contracts & 5.6.1 \\ \hline
+Slither & 0.11.6 \\ \hline
+Mythril & 0.24.8 \\ \hline
+Echidna & 2.4.0 \\ \hline
+\end{tabular}
+\caption{Outils utilisés}
+\end{table}
+
+\section{Le front-running}
+\subsection{Principe}
+Avant d'entrer dans un bloc, une transaction attend dans le \textit{mempool}, une zone d'attente publique. Son contenu y est lisible : adresse appelée, fonction, paramètres et frais. En général, les transactions qui paient la plus forte priorité passent en premier.
+
+L'attaquant procède en trois temps :
+\begin{enumerate}
+\item il lit la transaction de la victime dans le mempool ;
+\item il décode ses données et décide si une attaque est rentable ;
+\item il envoie sa propre transaction avec une priorité plus élevée.
+\end{enumerate}
+
+\subsection{Attaque sandwich}
+Sur une plateforme d'échange, l'attaquant peut encadrer la victime. Il achète avant elle, ce qui fait monter le prix, puis revend juste après.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[
+  tx/.style={draw,black,thick,minimum width=4.1cm,minimum height=1.5cm,align=center},
+  fl/.style={-{Stealth},black,thick}]
+\node[tx] (a) at (0,0) {\textbf{1. Bot : achat}\\priorité 7 gwei};
+\node[tx] (b) at (5.2,0) {\textbf{2. Victime : achat}\\priorité 2 gwei};
+\node[tx] (c) at (10.4,0) {\textbf{3. Bot : revente}\\priorité 1 gwei};
+\draw[fl] (a) -- (b);
+\draw[fl] (b) -- (c);
+\end{tikzpicture}
+\caption{Ordre des transactions dans le bloc pendant une attaque sandwich}
+\end{figure}
+
+\section{Contrats vulnérables}
+Le front-running est la seule faille volontaire. Les deux contrats modifient leur état avant tout appel externe, et les swaps sont protégés contre la réentrance.
+
+\subsection{PuzzleVulnerable}
+Le contrat contient une récompense et le hash d'une solution. Le premier qui envoie la bonne solution gagne.
+
+\begin{figure}[H]
+\begin{Verbatim}[numbers=left,firstnumber=23]
+    // VULNERABLE : la solution est envoyée en clair, donc lisible dans le mempool
+    // avant que la transaction soit incluse dans un bloc.
+    function solve(string calldata solution) external {
+        // Checks : vérifications
+        require(!solved, "Puzzle deja resolu");
+        require(keccak256(bytes(solution)) == solutionHash, "Mauvaise solution");
+
+        // Effects : mise à jour de l'état avant tout envoi d'ETH
+        uint256 amount = reward;
+        reward = 0;
+        solved = true;
+        // VULNERABLE : le gagnant est le premier exécuté, pas le premier à avoir trouvé.
+        // Rien ne lie la solution à l'adresse de celui qui l'a trouvée.
+        winner = msg.sender;
+        emit PuzzleSolved(msg.sender, amount);
+
+        // Interactions : appel externe en dernier
+        (bool success, ) = msg.sender.call{value: amount}("");
+        require(success, "Envoi ETH echoue");
+    }
+\end{Verbatim}
+\caption{Fonction \texttt{solve} : la solution est envoyée en clair}
+\end{figure}
+
+La solution est lisible dans la transaction en attente, et rien ne la lie à la personne qui l'a trouvée.
+
+\subsection{MiniDEXVulnerable}
+Ce contrat échange de l'ETH contre un jeton avec la formule x~×~y~=~k et 0,3~\% de frais. Le montant reçu se calcule ainsi, où x et y sont les réserves et dx le montant envoyé :
+
+\begin{center}
+montant reçu = (dx × 997 × y) / (x × 1000 + dx × 997)
+\end{center}
+
+\begin{figure}[H]
+\begin{Verbatim}[numbers=left,firstnumber=60]
+    // VULNERABLE : aucun paramètre minAmountOut (pas de protection contre le slippage)
+    // VULNERABLE : aucun paramètre deadline (la transaction peut être exécutée très tard)
+    function swapEthForToken() external payable nonReentrant returns (uint256 amountOut) {
+        // VULNERABLE : le prix dépend des réserves au moment de l'exécution.
+        // Un attaquant qui passe avant change ce prix.
+        amountOut = getAmountOut(msg.value, reserveEth, reserveToken);
+        require(amountOut > 0, "Montant trop faible");
+
+        // Effects
+        reserveEth += msg.value;
+        reserveToken -= amountOut;
+        emit SwapEthForToken(msg.sender, msg.value, amountOut);
+
+        // Interactions
+        token.safeTransfer(msg.sender, amountOut);
+    }
+\end{Verbatim}
+\caption{Fonction \texttt{swapEthForToken} : aucune limite de prix ni de temps}
+\end{figure}
+
+Sans montant minimum, la victime accepte n'importe quel prix. Sans date limite, sa transaction peut être exécutée très tard.
+
+\section{Démonstration des attaques}
+\subsection{Méthode}
+Les scripts désactivent le minage automatique pour garder les transactions dans le mempool. Le bot lit ensuite les transactions en attente et les décode. Il ne reçoit aucune donnée de la victime à l'avance. Enfin, le bloc est miné manuellement, et Hardhat trie les transactions par priorité de frais.
+
+Les captures d'écran proviennent de l'exécution réelle des commandes. Seule celle de \texttt{addLiquidity} (partie 7.3) est une sortie enregistrée, puis mise en image.
+
+\subsection{Vol de la solution du puzzle}
+La victime envoie sa solution avec une priorité de 2~gwei. Le bot la copie avec 7~gwei.
+
+\begin{Verbatim}
+--- Ordre final dans le bloc 2 ---
+1. BOT | solve | priorité 7.0 gwei | SUCCÈS
+2. VICTIME | solve | priorité 2.0 gwei | ÉCHEC (revert : Puzzle deja resolu)
+
+Gagnant enregistré : BOT
+Bot, profit net (gas compris)             : 4.999579281584151185 ETH
+\end{Verbatim}
+
+La victime, arrivée la première dans le mempool, perd la récompense et paie quand même son gas.
+\capture[0.85\linewidth]{08-attaque-puzzle.png}{Exécution de l'attaque du puzzle}
+
+\subsection{Attaque sandwich du DEX}
+Le DEX contient 100~ETH et 100~000 jetons. La victime échange 10~ETH et le bot utilise 20~ETH. Le bot simule d'abord les trois échanges, et n'attaque que si le gain dépasse le coût maximal du gas.
+
+\begin{table}[H]\centering
+\begin{tabular}{|l|r|}
+\hline
+\textbf{Mesure} & \textbf{Résultat} \\ \hline
+Jetons reçus sans attaque & 9 066,11 \\ \hline
+Jetons reçus avec attaque & 6 395,70 \\ \hline
+Perte de la victime & 2 670,41 (29,45 \%) \\ \hline
+Gain du bot avant gas & 3,03219 ETH \\ \hline
+Gas payé par le bot & 0,00064 ETH \\ \hline
+\textbf{Profit net du bot} & \textbf{3,03155 ETH} \\ \hline
+\end{tabular}
+\caption{Résultat de l'attaque sandwich}
+\end{table}
+
+Ces montants sont élevés par rapport aux réserves du DEX. La perte serait plus faible avec un échange plus petit.
+\capture[0.8\linewidth]{09-attaque-sandwich-1.png}{Attaque sandwich : mempool, ordre du bloc et perte de la victime}
+\capture[0.8\linewidth]{09-attaque-sandwich-2.png}{Attaque sandwich : profit du bot}
+
+\section{Contrats sécurisés}
+\subsection{Une fausse bonne solution : PuzzleWeakCommit}
+Le \textit{commit-reveal} se fait en deux étapes : l'utilisateur enregistre d'abord un hash, puis révèle sa solution dans un bloc suivant. Un \textit{salt}, valeur aléatoire secrète, empêche de deviner la solution à partir du hash.
+
+Dans \texttt{PuzzleWeakCommit}, le hash ne contient pas l'adresse de l'utilisateur. Le bot copie donc le hash sans le comprendre, puis copie la solution et le salt au moment de la révélation. Il gagne encore, avec un bilan de +4,99900~ETH.
+
+\subsection{PuzzleSecure}
+La version correcte ajoute l'adresse de l'utilisateur au hash et impose un délai d'un bloc.
+
+\begin{figure}[H]
+\begin{Verbatim}[numbers=left,firstnumber=39]
+    function reveal(string calldata solution, bytes32 salt) external {
+        // Checks
+        require(!solved, "Puzzle deja resolu");
+        // CORRECTION : délai d'un bloc. Un attaquant qui découvre la solution dans le
+        // reveal ne peut pas faire son commit et son reveal dans le même bloc.
+        require(block.number > commitBlocks[msg.sender], "Reveal trop tot");
+        // CORRECTION : msg.sender est dans le hash, un commit copié est donc inutilisable.
+        require(
+            commitments[msg.sender] == keccak256(abi.encode(msg.sender, solution, salt)),
+            "Commit invalide"
+        );
+        require(keccak256(bytes(solution)) == solutionHash, "Mauvaise solution");
+\end{Verbatim}
+\caption{Vérifications de la fonction \texttt{reveal}}
+\end{figure}
+
+Le bot essaie deux attaques, qui échouent toutes les deux :
+
+\begin{Verbatim}
+1. BOT | reveal | priorité 7.0 gwei | ÉCHEC (revert : Commit invalide)
+2. BOT | commit | priorité 7.0 gwei | SUCCÈS
+3. BOT | reveal | priorité 7.0 gwei | ÉCHEC (revert : Reveal trop tot)
+4. VICTIME | reveal | priorité 2.0 gwei | SUCCÈS
+\end{Verbatim}
+
+\begin{itemize}
+\item Le hash copié est inutilisable, car il contient l'adresse de la victime.
+\item Le délai empêche le bot d'enregistrer son propre hash et de révéler la solution dans le même bloc.
+\end{itemize}
+
+\subsection{MiniDEXSecure}
+Chaque échange exige deux paramètres :
+\begin{itemize}
+\item \texttt{minAmountOut} : montant minimum accepté ;
+\item \texttt{deadline} : date limite d'exécution.
+\end{itemize}
+
+\begin{figure}[H]
+\begin{Verbatim}[numbers=left,firstnumber=70]
+    function swapEthForToken(uint256 minAmountOut, uint256 deadline)
+        external
+        payable
+        nonReentrant
+        returns (uint256 amountOut)
+    {
+        // CORRECTION : une transaction restée trop longtemps en attente est refusée
+        require(block.timestamp <= deadline, "Deadline depassee");
+        require(minAmountOut > 0, "minAmountOut requis");
+
+        amountOut = getAmountOut(msg.value, reserveEth, reserveToken);
+        // CORRECTION : le swap est annulé si le prix est devenu trop mauvais
+        require(amountOut >= minAmountOut, "Slippage trop eleve");
+
+        // Effects
+        reserveEth += msg.value;
+        reserveToken -= amountOut;
+        emit SwapEthForToken(msg.sender, msg.value, amountOut);
+
+        // Interactions
+        token.safeTransfer(msg.sender, amountOut);
+    }
+\end{Verbatim}
+\caption{Fonction \texttt{swapEthForToken} protégée}
+\end{figure}
+
+Le minimum doit être calculé hors chaîne, avant l'envoi. Calculé dans la même transaction, il suivrait le prix déjà manipulé et ne protégerait rien.
+
+Avec 1~\% de tolérance, le sandwich de 20~ETH échoue : l'échange de la victime est annulé, elle garde ses 10~ETH et le bot perd 0,10~ETH.
+
+\section{Tests et mesures}
+\subsection{Tests automatisés}
+Les 57 tests passent. Ils couvrent :
+\begin{itemize}
+\item le fonctionnement normal des contrats ;
+\item les attaques réussies sur les versions vulnérables et sur \texttt{PuzzleWeakCommit} ;
+\item les attaques échouées sur les versions sécurisées ;
+\item les cas limites : date limite expirée, révélation trop tôt, mauvais salt, double réclamation et montant nul.
+\end{itemize}
+
+L'ordre des transactions est vérifié avec leur position dans le bloc (\texttt{transactionIndex}).
+
+La couverture atteint 100~\% des lignes et des fonctions, et 83,65~\% des branches. Aucun test n'attaque les contrats par réentrance ni ne provoque un envoi d'ETH refusé.
+\capture{18-tests.png}{Fin de la sortie des tests : 57 réussis}
+\capture{20-couverture.png}{Couverture des tests}
+
+\subsection{Effet de la tolérance de prix}
+Le bot peut lire \texttt{minAmountOut} dans le mempool et réduire son achat pour rester dans la limite.
+
+\begin{table}[H]\centering
+\begin{tabular}{|l|r|r|r|}
+\hline
+\textbf{Tolérance} & \textbf{Achat du bot (ETH)} & \textbf{Perte de la victime} & \textbf{Profit net du bot (ETH)} \\ \hline
+0,1 \% & 0,0525 & 0,10 \% & 0,01000 \\ \hline
+0,5 \% & 0,2632 & 0,50 \% & 0,05243 \\ \hline
+1 \% & 0,5285 & 1,00 \% & 0,10544 \\ \hline
+5 \% & 2,7255 & 5,00 \% & 0,52751 \\ \hline
+Sans protection & 20,0000 & 29,45 \% & 3,03161 \\ \hline
+\end{tabular}
+\caption{Perte et profit selon la tolérance choisie (bot limité à 20 ETH, coût de l'\texttt{approve} exclu)}
+\end{table}
+
+Ces valeurs viennent d'une exécution isolée du test. Dans la suite complète des tests, le profit change légèrement, à partir de la cinquième décimale, car les frais de base dépendent des blocs précédents.
+
+La tolérance fixe presque exactement la perte de la victime. Une tolérance basse protège mieux, mais fait annuler plus d'échanges quand le prix bouge normalement.
+
+\subsection{Coût des protections}
+\begin{table}[H]\centering
+\begin{tabular}{|l|r|r|}
+\hline
+\textbf{Gas} & \textbf{MiniDEXVulnerable} & \textbf{MiniDEXSecure} \\ \hline
+Déploiement & 1 124 262 & 1 307 969 \\ \hline
+\texttt{swapEthForToken} (moyenne) & 61 348 & 68 131 \\ \hline
+\end{tabular}
+\caption{Gas mesuré pendant les tests}
+\end{table}
+
+La comparaison des moyennes est approximative : les tests n'appellent pas les deux contrats de la même façon, et certains appels échouent. Pour le puzzle, la protection demande deux transactions au lieu d'une : environ 70~000 de gas pour \texttt{commit} et jusqu'à 60~016 pour \texttt{reveal}, contre 54~165 au maximum pour \texttt{solve}.
+
+\section{Audit de sécurité}
+\subsection{Méthode}
+Quatre approches ont été appliquées aux contrats vulnérables et sécurisés : audit manuel, analyse statique (Slither), exécution symbolique (Mythril) et fuzzing (Echidna, sur les deux DEX seulement). La sévérité combine l'impact et la probabilité.
+
+\subsection{Résultats de l'audit manuel}
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{|l|Y|Y|l|}
+\hline
+\textbf{N°} & \textbf{Faille} & \textbf{Contrat} & \textbf{Sévérité} \\ \hline
+F-01 & Solution lisible dans le mempool & PuzzleVulnerable & Critique \\ \hline
+F-02 & Échanges sans \texttt{minAmountOut} & MiniDEXVulnerable & Critique \\ \hline
+F-03 & Adresse absente du hash & PuzzleWeakCommit & Critique \\ \hline
+F-04 & Échanges sans \texttt{deadline} & MiniDEXVulnerable & Moyenne \\ \hline
+F-05 & \texttt{addLiquidity} exposé au sandwich & Les deux DEX, corrigée dans MiniDEXSecure & Moyenne \\ \hline
+F-06 & Solution volable si la révélation tarde & PuzzleSecure & Moyenne \\ \hline
+F-07 & Sandwich possible dans la tolérance & MiniDEXSecure & Moyenne \\ \hline
+F-08 & Solution simple devinable & Les trois puzzles & Moyenne \\ \hline
+F-09 & Liquidité impossible à retirer & Les deux DEX & Faible \\ \hline
+F-10 & Jetons à frais de transfert non gérés & Les deux DEX & Faible \\ \hline
+F-11 & Récompense bloquée si personne ne trouve & Les trois puzzles & Faible \\ \hline
+F-12 & Version de Solidity non figée & Tous & Info \\ \hline
+\end{tabularx}
+\caption{Failles identifiées par l'audit manuel}
+\end{table}
+
+\subsection{Une faille découverte pendant l'audit}
+La première version de \texttt{MiniDEXSecure} protégeait les échanges, mais pas l'ajout de liquidité (F-05). Le propriétaire fixait un maximum de jetons à déposer, sans minimum. Un bot pouvait donc changer le prix juste avant le dépôt.
+
+\begin{table}[H]\centering
+\begin{tabular}{|l|r|r|}
+\hline
+\textbf{Dépôt de 50 ETH attaqué} & \textbf{Avant correction} & \textbf{Après correction} \\ \hline
+Jetons déposés (prévu : 50 000) & 34 739,59 & 0 (dépôt annulé) \\ \hline
+Bilan du bot & +0,9199 ETH & −0,1005 ETH \\ \hline
+\end{tabular}
+\caption{Effet de la correction de \texttt{addLiquidity} dans MiniDEXSecure}
+\end{table}
+
+La correction ajoute un minimum de jetons et une date limite. Pour la comparaison, \texttt{MiniDEXVulnerable} garde cette faille.
+\capture{31-addliquidity-corrige.png}{Attaque de \texttt{addLiquidity} après la correction}
+
+\subsection{Comparaison des méthodes}
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{|l|Y|Y|Y|}
+\hline
+\textbf{Méthode} & \textbf{Failles retrouvées} & \textbf{Faux positifs} & \textbf{Front-running signalé} \\ \hline
+Audit manuel & 12 (référence) & Non mesurable & Oui \\ \hline
+Slither & 0 & 3 sur 8 alertes & Non \\ \hline
+Mythril & 0 & 5 sur 5 alertes & Non \\ \hline
+Echidna & 1 (F-02) & 0 & Indirectement \\ \hline
+\end{tabularx}
+\caption{Efficacité des méthodes d'audit}
+\end{table}
+
+\begin{itemize}
+\item \textbf{Slither et Mythril :} les faux positifs visent surtout les protections, comme la date limite. Mythril affiche « No issues were detected » pour les deux contrats vulnérables.
+\item \textbf{Echidna :} deux propriétés ont été testées avec 50~000 appels par DEX. Le produit x~×~y ne diminue jamais lors d'un échange. La garantie de montant minimum est violée sur la version vulnérable et respectée sur la version sécurisée.
+\end{itemize}
+
+L'analyse de Mythril est partielle : sa couverture va de 70,56~\% à 96,18~\% selon le contrat, et certaines exécutions ont été interrompues. Une absence d'alerte ne prouve jamais qu'un contrat est sûr.
+
+\subsection{Pourquoi l'audit manuel est nécessaire}
+Le front-running n'est pas une erreur de code isolée : chaque fonction fait ce qui est écrit. Le problème vient de l'ordre des transactions et du mempool public. Les outils ne savent pas non plus qui doit gagner, ni quel prix la victime attend. Echidna a trouvé un contre-exemple parce qu'un humain avait d'abord compris le risque et écrit la propriété à vérifier.
+
+\section{Limites et recommandations}
+\subsection{Limites des corrections}
+\begin{itemize}
+\item \textbf{Le sandwich reste possible.} \texttt{minAmountOut} borne la perte sans supprimer l'attaque.
+\item \textbf{Une transaction protégée peut être annulée.} La victime garde ses fonds, mais paie le gas.
+\item \textbf{PuzzleSecure dépend d'une révélation rapide.} Si elle reste bloquée plusieurs blocs, le bot a le temps d'enregistrer son propre hash et de gagner. Un test le démontre.
+\end{itemize}
+
+\subsection{Limites de la démonstration}
+\begin{itemize}
+\item Le bot est seul. Sur un réseau réel, la concurrence entre bots réduit le profit.
+\item Hardhat trie les transactions par priorité. Sur Ethereum, le constructeur du bloc choisit l'ordre.
+\item Les failles volontaires étaient connues avant l'audit, ce qui facilite leur détection.
+\end{itemize}
+
+\subsection{Recommandations}
+\begin{enumerate}
+\item Calculer \texttt{minAmountOut} hors chaîne, avec une tolérance basse.
+\item Toujours fixer une date limite courte.
+\item Lier chaque engagement à l'adresse de son auteur et utiliser un salt aléatoire.
+\item Payer assez de frais pour que la révélation soit incluse rapidement.
+\item Utiliser un mempool privé, comme Flashbots Protect, en complément. La transaction n'est alors plus visible publiquement, mais il faut faire confiance au service. Cette défense n'a pas été testée ici.
+\end{enumerate}
+
+\section{Conclusion}
+Le projet montre qu'un contrat peut être correct ligne par ligne et rester attaquable. Sur les versions vulnérables, le bot vole la récompense du puzzle et prend près de 30~\% des jetons attendus par la victime du DEX.
+
+Les corrections n'ont pas toutes la même force. Le commit-reveal bien construit bloque la copie de la solution, à condition que la révélation soit incluse rapidement. La limite de prix réduit la perte à un niveau choisi par l'utilisateur, sans supprimer l'attaque.
+
+Enfin, l'audit a révélé une faille dans la version que nous pensions sécurisée. Les outils automatiques ne l'avaient pas signalée, ce qui confirme l'importance d'une relecture humaine.
+
+\appendix
+\section{Reproduire les résultats}
+\begin{Verbatim}
+npm install
+npx hardhat compile
+npx hardhat test
+npx hardhat run scripts/attack-puzzle.js
+npx hardhat run scripts/attack-sandwich.js
+npx hardhat run scripts/attack-weak-commit.js
+npx hardhat run scripts/attack-puzzle-secure.js
+npx hardhat run scripts/attack-sandwich-secure.js
+npx hardhat run audit/preuve-addLiquidity.js
+npx hardhat coverage
+\end{Verbatim}
+
+Les sorties brutes, les versions des outils et l'audit détaillé se trouvent dans le dossier \texttt{audit}.
+
+\section{Organisation du projet}
+\begin{table}[H]\centering
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Dossier} & \textbf{Contenu} \\ \hline
+\texttt{contracts/vulnerable} & Contrats vulnérables \\ \hline
+\texttt{contracts/secure} & Contrats sécurisés, et \texttt{PuzzleWeakCommit} (volontairement faible) \\ \hline
+\texttt{contracts/mocks} & Jeton de test \\ \hline
+\texttt{scripts} & Scripts d'attaque \\ \hline
+\texttt{test} & Tests automatisés \\ \hline
+\texttt{audit} & Audit manuel, sorties des outils et comparaison \\ \hline
+\end{tabular}
+\caption{Organisation des fichiers}
+\end{table}
+
+\newpage
+% ----- Résumé -----
+\section*{Résumé}
+\addcontentsline{toc}{section}{Résumé}
+\markboth{Résumé}{Résumé}
+Une transaction Ethereum est visible avant d'être exécutée. Un attaquant peut la lire, puis payer plus de frais pour passer avant elle : c'est le front-running. Ce projet le démontre en local sur deux contrats, propose des corrections et les audite.
+
+\begin{itemize}
+\item \textbf{Puzzle vulnérable :} un bot copie la solution de la victime et gagne la récompense de 5~ETH.
+\item \textbf{DEX vulnérable :} une attaque sandwich fait perdre 29,45~\% des jetons attendus à la victime et rapporte 3,03~ETH au bot.
+\item \textbf{Versions sécurisées :} le vol de la solution échoue. Sur le DEX, la perte est bornée par l'utilisateur, mais l'attaque n'est pas supprimée.
+\item \textbf{Audit :} ni Slither ni Mythril n'ont signalé le front-running. L'audit manuel l'a identifié et a révélé une faille imprévue, corrigée ensuite.
+\end{itemize}
+
+Les 57 tests automatisés passent.
+
+\end{document}

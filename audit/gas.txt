@@ -1,0 +1,161 @@
+Commande : npx hardhat test  (avec REPORT_GAS=true)
+Compiled 6 Solidity files successfully (evm target: cancun).
+
+
+  MiniDEX - attaques et cas limites
+    Attaque sandwich
+      ✔ est rentable sur MiniDEXVulnerable (98ms)
+      ✔ annule le swap de la victime sur MiniDEXSecure si la limite est dépassée (68ms)
+      ✔ LIMITE : reste rentable sur MiniDEXSecure si le bot s'adapte à la tolérance (48ms)
+    MiniDEXSecure - fonctionnement normal
+      ✔ échange de l'ETH contre des jetons
+      ✔ échange des jetons contre de l'ETH, avec un minimum exactement atteint
+      ✔ garde le même prix quand le propriétaire ajoute de la liquidité
+    MiniDEXSecure - cas limites
+      ✔ refuse une deadline expirée, dans les deux sens
+      ✔ annule une transaction restée trop longtemps dans le mempool
+      ✔ accepte un swap exactement à la deadline
+      ✔ refuse un swap sous le minimum, à 1 wei près, dans les deux sens
+      ✔ refuse un montant nul
+      ✔ refuse un minAmountOut nul
+    Sandwich autour de addLiquidity
+      ✔ est rentable sur MiniDEXVulnerable
+      ✔ échoue sur MiniDEXSecure : dépôt annulé et perte pour le bot (38ms)
+      ✔ accepte le minimum exact et refuse 1 wei de plus
+      ✔ refuse un dépôt au-dessus du maximum
+      ✔ refuse une deadline expirée et un minimum nul
+      ✔ reste réservé au propriétaire
+    Tableau comparatif du slippage
+
+Victime : 10 ETH. DEX : 100 ETH / 100 000 MTK. Bot : 20 ETH au maximum.
+Profit net : gas de l'achat et de la revente compris, hors approve.
+┌─────────┬───────────────────┬────────────────────┬─────────────────────┬───────────────────┬──────────────────────┐
+│ (index) │ Tolérance         │ Achat du bot (ETH) │ Perte victime (MTK) │ Perte victime (%) │ Profit net bot (ETH) │
+├─────────┼───────────────────┼────────────────────┼─────────────────────┼───────────────────┼──────────────────────┤
+│ 0       │ '0,1 %'           │ '0.0525'           │ '9.07'              │ '0.10'            │ '0.01003'            │
+│ 1       │ '0,5 %'           │ '0.2632'           │ '45.32'             │ '0.50'            │ '0.05247'            │
+│ 2       │ '1 %'             │ '0.5285'           │ '90.65'             │ '1.00'            │ '0.10548'            │
+│ 3       │ '5 %'             │ '2.7255'           │ '453.30'            │ '5.00'            │ '0.52754'            │
+│ 4       │ 'sans protection' │ '20.0000'          │ '2670.41'           │ '29.45'           │ '3.03158'            │
+└─────────┴───────────────────┴────────────────────┴─────────────────────┴───────────────────┴──────────────────────┘
+      ✔ la perte de la victime et le profit du bot augmentent avec la tolérance (145ms)
+
+  MiniDEXVulnerable - fonctionnement normal
+    ✔ un aller-retour sans autre échange coûte seulement les frais
+    addLiquidity
+      ✔ enregistre le premier dépôt
+      ✔ garde le même prix au dépôt suivant
+      ✔ refuse un dépôt avec trop peu de jetons
+      ✔ refuse un montant nul
+      ✔ est réservé au propriétaire
+    getAmountOut
+      ✔ applique x*y=k avec 0,3 % de frais
+      ✔ refuse un montant nul ou des réserves vides
+    swapEthForToken
+      ✔ échange 1 ETH contre des jetons
+      ✔ refuse un échange sans ETH
+      ✔ refuse un échange sans liquidité
+    swapTokenForEth
+      ✔ échange 1 000 jetons contre de l'ETH
+      ✔ refuse un échange sans approve
+
+  Puzzle - attaques et cas limites
+    Attaque front-running
+      ✔ réussit sur PuzzleVulnerable
+      ✔ réussit sur PuzzleWeakCommit, en copiant le commit puis le reveal
+      ✔ échoue sur PuzzleSecure, même quand le bot passe avant
+      ✔ échoue sur PuzzleSecure avec un commit et un reveal du bot dans le même bloc
+      ✔ LIMITE : réussit sur PuzzleSecure si le reveal de la victime reste bloqué
+    PuzzleWeakCommit - fonctionnement et cas limites
+      ✔ paie la récompense après un commit puis un reveal
+      ✔ refuse un reveal trop tôt, dans le même bloc que le commit
+      ✔ refuse un mauvais salt
+      ✔ refuse un reveal sans commit
+      ✔ refuse une mauvaise solution
+      ✔ refuse une double réclamation, et tout nouveau commit
+      ✔ refuse un déploiement avec une récompense nulle
+    PuzzleSecure - fonctionnement et cas limites
+      ✔ paie la récompense après un commit puis un reveal
+      ✔ refuse un reveal trop tôt, dans le même bloc que le commit
+      ✔ refuse un mauvais salt
+      ✔ refuse un reveal sans commit
+      ✔ refuse une mauvaise solution
+      ✔ refuse une double réclamation, et tout nouveau commit
+      ✔ refuse un déploiement avec une récompense nulle
+
+  PuzzleVulnerable - fonctionnement normal
+    ✔ contient la récompense et le hash de la solution au départ
+    ✔ refuse un déploiement sans récompense
+    ✔ paie la récompense à celui qui donne la bonne solution
+    ✔ émet l'événement PuzzleSolved
+    ✔ refuse une mauvaise solution
+    ✔ refuse une deuxième résolution
+
+
+  57 passing (902ms)
+
+·············································································································
+|  Solidity and Network Configuration                                                                       │
+························|·················|···············|·················|································
+|  Solidity: 0.8.28     ·  Optim: false   ·  Runs: 200    ·  viaIR: false   ·     Block: 60,000,000 gas     │
+························|·················|···············|·················|································
+|  Methods                                                                                                  │
+························|·················|···············|·················|················|···············
+|  Contracts / Methods  ·  Min            ·  Max          ·  Avg            ·  # calls       ·  usd (avg)   │
+························|·················|···············|·················|················|···············
+|  MiniDEXSecure        ·                                                                                   │
+························|·················|···············|·················|················|···············
+|      addLiquidity     ·         35,175  ·      110,064  ·         72,252  ·             6  ·           -  │
+························|·················|···············|·················|················|···············
+|      swapEthForToken  ·         33,225  ·       72,295  ·         68,131  ·            19  ·           -  │
+························|·················|···············|·················|················|···············
+|      swapTokenForEth  ·         60,457  ·       65,305  ·         61,914  ·            10  ·           -  │
+························|·················|···············|·················|················|···············
+|  MiniDEXVulnerable    ·                                                                                   │
+························|·················|···············|·················|················|···············
+|      addLiquidity     ·         58,657  ·      109,276  ·         83,967  ·             4  ·           -  │
+························|·················|···············|·················|················|···············
+|      swapEthForToken  ·         54,223  ·       71,323  ·         61,348  ·            12  ·           -  │
+························|·················|···············|·················|················|···············
+|      swapTokenForEth  ·         59,720  ·       64,484  ·         62,896  ·             9  ·           -  │
+························|·················|···············|·················|················|···············
+|  MockToken            ·                                                                                   │
+························|·················|···············|·················|················|···············
+|      approve          ·         24,956  ·       47,240  ·         45,214  ·            11  ·           -  │
+························|·················|···············|·················|················|···············
+|      mint             ·         51,847  ·       68,947  ·         64,056  ·             7  ·           -  │
+························|·················|···············|·················|················|···············
+|  PuzzleSecure         ·                                                                                   │
+························|·················|···············|·················|················|···············
+|      commit           ·         70,158  ·       70,170  ·         70,169  ·            21  ·           -  │
+························|·················|···············|·················|················|···············
+|      reveal           ·         25,432  ·       60,016  ·         45,331  ·            22  ·           -  │
+························|·················|···············|·················|················|···············
+|  PuzzleVulnerable     ·                                                                                   │
+························|·················|···············|·················|················|···············
+|      solve            ·         24,733  ·       54,165  ·         48,149  ·            10  ·           -  │
+························|·················|···············|·················|················|···············
+|  Deployments                            ·                                 ·  % of limit    ·              │
+························|·················|···············|·················|················|···············
+|  MiniDEXSecure        ·              -  ·            -  ·      1,307,969  ·         2.2 %  ·           -  │
+························|·················|···············|·················|················|···············
+|  MiniDEXVulnerable    ·              -  ·            -  ·      1,124,262  ·         1.9 %  ·           -  │
+························|·················|···············|·················|················|···············
+|  MockToken            ·              -  ·            -  ·        916,843  ·         1.5 %  ·           -  │
+························|·················|···············|·················|················|···············
+|  PuzzleSecure         ·              -  ·            -  ·        757,595  ·         1.3 %  ·           -  │
+························|·················|···············|·················|················|···············
+|  PuzzleVulnerable     ·              -  ·            -  ·        472,652  ·         0.8 %  ·           -  │
+························|·················|···············|·················|················|···············
+|  PuzzleWeakCommit     ·              -  ·            -  ·        754,144  ·         1.3 %  ·           -  │
+························|·················|···············|·················|················|···············
+|  Key                                                                                                      │
+·············································································································
+|  ◯  Execution gas for this method does not include intrinsic gas overhead                                 │
+·············································································································
+|  △  Cost was non-zero but below the precision setting for the currency display (see options)              │
+·············································································································
+|  Toolchain:  hardhat                                                                                      │
+·············································································································
+
+Code de sortie : 0

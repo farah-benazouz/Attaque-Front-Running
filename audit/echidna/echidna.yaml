@@ -1,0 +1,8 @@
+# Configuration d'Echidna 2.4.0
+testMode: assertion       # une propriété est violée si un assert échoue
+testLimit: 50000          # nombre d'appels
+seqLen: 20                # appels par séquence
+seed: 2025                # graine fixe ; incompatible avec "timeout", la limite de temps est donc dans la commande
+workers: 4
+balanceContract: 1000000000000000000000   # 1 000 ETH pour le contrat de test
+format: text

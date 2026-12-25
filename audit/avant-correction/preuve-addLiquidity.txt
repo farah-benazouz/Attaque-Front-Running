@@ -1,0 +1,21 @@
+Commande : npx hardhat run audit/preuve-addLiquidity.js
+
+=== MiniDEXVulnerable ===
+
+--- Ordre final dans le bloc 7 ---
+1. BOT | swapEthForToken | priorité 7.0 gwei | SUCCÈS
+2. OWNER | addLiquidity | priorité 2.0 gwei | SUCCÈS
+3. BOT | swapTokenForEth | priorité 1.0 gwei | SUCCÈS
+Jetons déposés par le propriétaire : 34739.592018231337891167 (prévu : 50000.0)
+Bilan du bot, gas compris, hors approve : 0.919825815272833278 ETH
+
+=== MiniDEXSecure ===
+
+--- Ordre final dans le bloc 14 ---
+1. BOT | swapEthForToken | priorité 7.0 gwei | SUCCÈS
+2. OWNER | addLiquidity | priorité 2.0 gwei | SUCCÈS
+3. BOT | swapTokenForEth | priorité 1.0 gwei | SUCCÈS
+Jetons déposés par le propriétaire : 34739.592018231337891167 (prévu : 50000.0)
+Bilan du bot, gas compris, hors approve : 0.919850102550531069 ETH
+
+Code de sortie : 0

@@ -1,0 +1,88 @@
+Commande (dans mythril/myth:0.24.8) : timeout 150 myth -v 4 analyze -f /src/PuzzleVulnerable.bin --bin-runtime --no-onchain-data --unconstrained-storage -t 2 --execution-timeout 60
+mythril.mythril.mythril_config [INFO]: No config file found. Creating default: /home/mythril/.mythril/config.ini
+mythril.mythril.mythril_config [INFO]: Infura key not provided, so onchain access is disabled. Use --infura-id <INFURA_ID> or set it in the environment variable INFURA_ID or in the ~/.mythril/config.ini file
+mythril.support.signatures [INFO]: Using signature database at /home/mythril/.mythril/signatures.db
+mythril.laser.ethereum.svm [INFO]: LASER EVM initialized with dynamic loader: <mythril.support.loader.DynLoader object at 0x778f7d099630>
+mythril.laser.ethereum.strategy.extensions.bounded_loops [INFO]: Loaded search strategy extension: Loop bounds (limit = 3)
+mythril.laser.plugin.loader [INFO]: Loading laser plugin: Default Plugin Name
+mythril.laser.plugin.loader [INFO]: Loading laser plugin: coverage
+mythril.laser.plugin.loader [INFO]: Loading laser plugin: mutation-pruner
+mythril.laser.plugin.loader [INFO]: Loading laser plugin: instruction-profiler
+mythril.laser.plugin.loader [INFO]: Loading laser plugin: call-depth-limit
+mythril.laser.plugin.loader [INFO]: Loading laser plugin: dependency-pruner
+mythril.laser.plugin.loader [INFO]: Instrumenting symbolic vm with plugin: Default Plugin Name
+mythril.laser.plugin.plugins.coverage_metrics.metrics_plugin [INFO]: Initializing coverage metrics plugin
+mythril.laser.plugin.loader [INFO]: Instrumenting symbolic vm with plugin: coverage
+mythril.laser.plugin.loader [INFO]: Instrumenting symbolic vm with plugin: mutation-pruner
+mythril.laser.plugin.loader [INFO]: Instrumenting symbolic vm with plugin: instruction-profiler
+mythril.laser.plugin.loader [INFO]: Instrumenting symbolic vm with plugin: call-depth-limit
+mythril.laser.plugin.loader [INFO]: Instrumenting symbolic vm with plugin: dependency-pruner
+mythril.laser.ethereum.svm [INFO]: Starting message call transaction to 0
+mythril.laser.ethereum.svm [INFO]: Starting message call transaction, iteration: 0, 1 initial states
+mythril.laser.plugin.plugins.coverage.coverage_plugin [INFO]: Number of new instructions covered in tx 0: 1031
+mythril.laser.ethereum.svm [INFO]: Pruned 2 unreachable states
+mythril.laser.ethereum.svm [INFO]: Starting message call transaction, iteration: 1, 0 initial states
+mythril.laser.plugin.plugins.coverage.coverage_plugin [INFO]: Number of new instructions covered in tx 1: 0
+mythril.laser.ethereum.svm [INFO]: Finished symbolic execution
+mythril.laser.plugin.plugins.coverage.coverage_plugin [INFO]: Achieved 96.18% coverage for code: 608060405234801561000f575f5ffd5b5060043610610055575f3560e01c8063228cb7331461005957806331dcbc5c1461007757806376fe1e9214610095578063799320bb146100b1578063dfbf53ae146100cf575b5f5ffd5b6100616100ed565b60405161006e919061038c565b60405180910390f35b61007f6100f2565b60405161008c91906103bd565b60405180910390f35b6100af60048036038101906100aa919061043f565b610116565b005b6100b961033e565b6040516100c691906104a4565b60405180910390f35b6100d7610350565b6040516100e491906104fc565b60405180910390f35b5f5481565b7f72d5165cdfaf842a12e743ff167077cda94b434720a78e71b097c196febe990b81565b60015f9054906101000a900460ff1615610165576040517f08c379a000000000000000000000000000000000000000000000000000000000815260040161015c9061056f565b60405180910390fd5b7f72d5165cdfaf842a12e743ff167077cda94b434720a78e71b097c196febe990b82826040516101969291906105c9565b6040518091039020146101de576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004016101d59061062b565b60405180910390fd5b5f5f5490505f5f819055506001805f6101000a81548160ff021916908315150217905550336001806101000a81548173ffffffffffffffffffffffffffffffffffffffff021916908373ffffffffffffffffffffffffffffffffffffffff1602179055503373ffffffffffffffffffffffffffffffffffffffff167f22b085018587880beba787d68171f97ee067c34bc68ba6389c2cfce32c29aa6a82604051610288919061038c565b60405180910390a25f3373ffffffffffffffffffffffffffffffffffffffff16826040516102b59061066c565b5f6040518083038185875af1925050503d805f81146102ef576040519150601f19603f3d011682016040523d82523d5f602084013e6102f4565b606091505b5050905080610338576040517f08c379a000000000000000000000000000000000000000000000000000000000815260040161032f906106ca565b60405180910390fd5b50505050565b60015f9054906101000a900460ff1681565b60018054906101000a900473ffffffffffffffffffffffffffffffffffffffff1681565b5f819050919050565b61038681610374565b82525050565b5f60208201905061039f5f83018461037d565b92915050565b5f819050919050565b6103b7816103a5565b82525050565b5f6020820190506103d05f8301846103ae565b92915050565b5f5ffd5b5f5ffd5b5f5ffd5b5f5ffd5b5f5ffd5b5f5f83601f8401126103ff576103fe6103de565b5b8235905067ffffffffffffffff81111561041c5761041b6103e2565b5b602083019150836001820283011115610438576104376103e6565b5b9250929050565b5f5f60208385031215610455576104546103d6565b5b5f83013567ffffffffffffffff811115610472576104716103da565b5b61047e858286016103ea565b92509250509250929050565b5f8115159050919050565b61049e8161048a565b82525050565b5f6020820190506104b75f830184610495565b92915050565b5f73ffffffffffffffffffffffffffffffffffffffff82169050919050565b5f6104e6826104bd565b9050919050565b6104f6816104dc565b82525050565b5f60208201905061050f5f8301846104ed565b92915050565b5f82825260208201905092915050565b7f50757a7a6c652064656a61207265736f6c7500000000000000000000000000005f82015250565b5f610559601283610515565b915061056482610525565b602082019050919050565b5f6020820190508181035f8301526105868161054d565b9050919050565b5f81905092915050565b828183375f83830152505050565b5f6105b0838561058d565b93506105bd838584610597565b82840190509392505050565b5f6105d58284866105a5565b91508190509392505050565b7f4d6175766169736520736f6c7574696f6e0000000000000000000000000000005f82015250565b5f610615601183610515565b9150610620826105e1565b602082019050919050565b5f6020820190508181035f83015261064281610609565b9050919050565b50565b5f6106575f8361058d565b915061066282610649565b5f82019050919050565b5f6106768261064c565b9150819050919050565b7f456e766f6920455448206563686f7565000000000000000000000000000000005f82015250565b5f6106b4601083610515565b91506106bf82610680565b602082019050919050565b5f6020820190508181035f8301526106e1816106a8565b905091905056fea264697066735822122027900616a412deb855fc5e63d6bc66f5840a9dfaa8d8406306325ec2be0c009864736f6c634300081c0033
+mythril.laser.plugin.plugins.instruction_profiler [INFO]: Total: 2.5189805030822754 s
+[ADD         ]   1.1287 %,  nr     46,  total   0.0284 s,  avg   0.0006 s,  min   0.0004 s,  max   0.0011 s
+[AND         ]   0.1976 %,  nr     10,  total   0.0050 s,  avg   0.0005 s,  min   0.0004 s,  max   0.0007 s
+[CALL        ]   0.0880 %,  nr      1,  total   0.0022 s,  avg   0.0022 s,  min   0.0022 s,  max   0.0022 s
+[CALLDATACOPY]   5.2353 %,  nr      1,  total   0.1319 s,  avg   0.1319 s,  min   0.1319 s,  max   0.1319 s
+[CALLDATALOAD]  35.4164 %,  nr      3,  total   0.8921 s,  avg   0.2974 s,  min   0.2834 s,  max   0.3214 s
+[CALLDATASIZE]   0.0315 %,  nr      2,  total   0.0008 s,  avg   0.0004 s,  min   0.0004 s,  max   0.0004 s
+[CALLER      ]   0.0660 %,  nr      3,  total   0.0017 s,  avg   0.0006 s,  min   0.0005 s,  max   0.0007 s
+[CALLVALUE   ]   0.0237 %,  nr      1,  total   0.0006 s,  avg   0.0006 s,  min   0.0006 s,  max   0.0006 s
+[DIV         ]   1.6509 %,  nr      3,  total   0.0416 s,  avg   0.0139 s,  min   0.0006 s,  max   0.0398 s
+[DUP1        ]   3.1027 %,  nr     24,  total   0.0782 s,  avg   0.0033 s,  min   0.0004 s,  max   0.0643 s
+[DUP2        ]   0.9404 %,  nr     44,  total   0.0237 s,  avg   0.0005 s,  min   0.0004 s,  max   0.0010 s
+[DUP3        ]   1.1484 %,  nr     55,  total   0.0289 s,  avg   0.0005 s,  min   0.0004 s,  max   0.0009 s
+[DUP4        ]   0.6002 %,  nr     28,  total   0.0151 s,  avg   0.0005 s,  min   0.0004 s,  max   0.0011 s
+[DUP5        ]   0.2259 %,  nr     10,  total   0.0057 s,  avg   0.0006 s,  min   0.0004 s,  max   0.0011 s
+[DUP6        ]   0.1301 %,  nr      5,  total   0.0033 s,  avg   0.0007 s,  min   0.0004 s,  max   0.0009 s
+[DUP7        ]   0.0319 %,  nr      2,  total   0.0008 s,  avg   0.0004 s,  min   0.0004 s,  max   0.0004 s
+[DUP8        ]   0.0275 %,  nr      1,  total   0.0007 s,  avg   0.0007 s,  min   0.0007 s,  max   0.0007 s
+[EQ          ]   0.2355 %,  nr      7,  total   0.0059 s,  avg   0.0008 s,  min   0.0006 s,  max   0.0011 s
+[EXP         ]   0.1603 %,  nr      5,  total   0.0040 s,  avg   0.0008 s,  min   0.0007 s,  max   0.0009 s
+[GAS         ]   0.0244 %,  nr      1,  total   0.0006 s,  avg   0.0006 s,  min   0.0006 s,  max   0.0006 s
+[GT          ]   0.0712 %,  nr      3,  total   0.0018 s,  avg   0.0006 s,  min   0.0005 s,  max   0.0007 s
+[ISZERO      ]   0.2810 %,  nr     10,  total   0.0071 s,  avg   0.0007 s,  min   0.0006 s,  max   0.0011 s
+[JUMP        ]   4.4637 %,  nr    101,  total   0.1124 s,  avg   0.0011 s,  min   0.0007 s,  max   0.0038 s
+[JUMPDEST    ]   2.5705 %,  nr    120,  total   0.0647 s,  avg   0.0005 s,  min   0.0003 s,  max   0.0024 s
+[JUMPI       ]   1.7641 %,  nr     17,  total   0.0444 s,  avg   0.0026 s,  min   0.0015 s,  max   0.0042 s
+[LOG2        ]   0.0268 %,  nr      1,  total   0.0007 s,  avg   0.0007 s,  min   0.0007 s,  max   0.0007 s
+[LT          ]   0.0286 %,  nr      1,  total   0.0007 s,  avg   0.0007 s,  min   0.0007 s,  max   0.0007 s
+[MLOAD       ]  10.8401 %,  nr     23,  total   0.2731 s,  avg   0.0119 s,  min   0.0091 s,  max   0.0234 s
+[MSTORE      ]  13.8710 %,  nr     25,  total   0.3494 s,  avg   0.0140 s,  min   0.0061 s,  max   0.0226 s
+[MUL         ]   0.1308 %,  nr      5,  total   0.0033 s,  avg   0.0007 s,  min   0.0005 s,  max   0.0008 s
+[NOT         ]   0.0629 %,  nr      3,  total   0.0016 s,  avg   0.0005 s,  min   0.0005 s,  max   0.0006 s
+[OR          ]   0.0393 %,  nr      2,  total   0.0010 s,  avg   0.0005 s,  min   0.0005 s,  max   0.0005 s
+[POP         ]   2.8756 %,  nr    136,  total   0.0724 s,  avg   0.0005 s,  min   0.0003 s,  max   0.0025 s
+[PUSH0       ]   1.7759 %,  nr     79,  total   0.0447 s,  avg   0.0006 s,  min   0.0003 s,  max   0.0015 s
+[PUSH1       ]   1.6686 %,  nr     70,  total   0.0420 s,  avg   0.0006 s,  min   0.0004 s,  max   0.0018 s
+[PUSH2       ]   2.9226 %,  nr    127,  total   0.0736 s,  avg   0.0006 s,  min   0.0004 s,  max   0.0016 s
+[PUSH20      ]   0.1869 %,  nr      6,  total   0.0047 s,  avg   0.0008 s,  min   0.0004 s,  max   0.0019 s
+[PUSH32      ]   0.2470 %,  nr     11,  total   0.0062 s,  avg   0.0006 s,  min   0.0004 s,  max   0.0009 s
+[PUSH4       ]   0.1232 %,  nr      5,  total   0.0031 s,  avg   0.0006 s,  min   0.0004 s,  max   0.0008 s
+[PUSH8       ]   0.0334 %,  nr      2,  total   0.0008 s,  avg   0.0004 s,  min   0.0004 s,  max   0.0004 s
+[RETURNDATACOPY]   0.0266 %,  nr      1,  total   0.0007 s,  avg   0.0007 s,  min   0.0007 s,  max   0.0007 s
+[RETURNDATASIZE]   0.0835 %,  nr      4,  total   0.0021 s,  avg   0.0005 s,  min   0.0004 s,  max   0.0006 s
+[SHA3        ]   0.8059 %,  nr      1,  total   0.0203 s,  avg   0.0203 s,  min   0.0203 s,  max   0.0203 s
+[SHR         ]   0.0390 %,  nr      1,  total   0.0010 s,  avg   0.0010 s,  min   0.0010 s,  max   0.0010 s
+[SLOAD       ]   0.1771 %,  nr      7,  total   0.0045 s,  avg   0.0006 s,  min   0.0005 s,  max   0.0009 s
+[SLT         ]   0.0520 %,  nr      2,  total   0.0013 s,  avg   0.0007 s,  min   0.0005 s,  max   0.0008 s
+[SSTORE      ]   0.0981 %,  nr      3,  total   0.0025 s,  avg   0.0008 s,  min   0.0006 s,  max   0.0011 s
+[SUB         ]   0.4506 %,  nr     17,  total   0.0113 s,  avg   0.0007 s,  min   0.0004 s,  max   0.0012 s
+[SWAP1       ]   2.0567 %,  nr     91,  total   0.0518 s,  avg   0.0006 s,  min   0.0004 s,  max   0.0020 s
+[SWAP2       ]   1.2854 %,  nr     54,  total   0.0324 s,  avg   0.0006 s,  min   0.0004 s,  max   0.0024 s
+[SWAP3       ]   0.4151 %,  nr     21,  total   0.0105 s,  avg   0.0005 s,  min   0.0003 s,  max   0.0009 s
+[SWAP4       ]   0.0613 %,  nr      3,  total   0.0015 s,  avg   0.0005 s,  min   0.0004 s,  max   0.0007 s
+
+mythril.analysis.security [INFO]: Starting analysis
+mythril.mythril.mythril_analyzer [INFO]: Solver statistics: 
+Query count: 136 
+Solver time: 1.7825446128845215
+The analysis was completed successfully. No issues were detected.
+
+Code de sortie : 0

@@ -1,0 +1,367 @@
+Commande : timeout 200 echidna . --contract EchidnaSecure --config audit/echidna/echidna.yaml
+[2026-12-25 22:50:12.85] Compiling `.`... Done! (0.18657488s)
+Analyzing contract: /tmp/w/audit/echidna/contracts/EchidnaSecure.sol:EchidnaSecure
+[2026-12-25 22:50:13.21] Running slither on `.`... Done! (0.799312683s)
+Loaded 0 transaction sequences from /tmp/corpus/reproducers
+Loaded 0 transaction sequences from /tmp/corpus/coverage
+[2026-12-25 22:50:14.07] [Worker 1] Starting FuzzerAgent 1
+[2026-12-25 22:50:14.07] [Worker 0] Starting FuzzerAgent 0
+[2026-12-25 22:50:14.07] [Worker 2] Starting FuzzerAgent 2
+[2026-12-25 22:50:14.07] [Worker 3] Starting FuzzerAgent 3
+[2026-12-25 22:50:14.14] [Worker 0] New coverage: 5315 instr, 3 contracts, 1 seqs in corpus ()
+[2026-12-25 22:50:14.15]  Saved reproducer to /tmp/corpus/coverage/3522703289029958142.txt
+[2026-12-25 22:50:14.16] [Worker 3] New coverage: 5315 instr, 3 contracts, 2 seqs in corpus (executeVictimSwap)
+[2026-12-25 22:50:14.16]  Saved reproducer to /tmp/corpus/coverage/4224213278519565382.txt
+[2026-12-25 22:50:14.16] [Worker 1] New coverage: 5315 instr, 3 contracts, 3 seqs in corpus (executeVictimSwap)
+[2026-12-25 22:50:14.17]  Saved reproducer to /tmp/corpus/coverage/8631293789902208167.txt
+[2026-12-25 22:50:14.17] [Worker 2] New coverage: 5315 instr, 3 contracts, 4 seqs in corpus (signVictimSwap)
+[2026-12-25 22:50:14.17]  Saved reproducer to /tmp/corpus/coverage/6984080718535915084.txt
+[2026-12-25 22:50:14.24] [Worker 1] New coverage: 5413 instr, 3 contracts, 5 seqs in corpus (swapKeepsK)
+[2026-12-25 22:50:14.24]  Saved reproducer to /tmp/corpus/coverage/6705305142271307558.txt
+[2026-12-25 22:50:14.68] [Worker 2] New coverage: 5439 instr, 3 contracts, 6 seqs in corpus (signVictimSwap)
+[2026-12-25 22:50:14.71]  Saved reproducer to /tmp/corpus/coverage/1529754963634765538.txt
+[2026-12-25 22:50:16.92] [Worker 2] New coverage: 5442 instr, 3 contracts, 7 seqs in corpus ()
+[2026-12-25 22:50:16.93]  Saved reproducer to /tmp/corpus/coverage/1003073820629956959.txt
+[2026-12-25 22:50:17.07] [status] tests: 0/4, fuzzing: 1820/50000, values: [], cov: 5442, corpus: 7, gas/s: 35218416
+[2026-12-25 22:50:20.07] [status] tests: 0/4, fuzzing: 11260/50000, values: [], cov: 5442, corpus: 7, gas/s: 179943337
+[2026-12-25 22:50:20.25] [Worker 3] New coverage: 5445 instr, 3 contracts, 8 seqs in corpus ()
+[2026-12-25 22:50:20.25]  Saved reproducer to /tmp/corpus/coverage/3709831877650954178.txt
+[2026-12-25 22:50:20.32] [Worker 2] New coverage: 5448 instr, 3 contracts, 9 seqs in corpus (executeVictimSwap)
+[2026-12-25 22:50:20.33]  Saved reproducer to /tmp/corpus/coverage/3200986109277782452.txt
+[2026-12-25 22:50:23.08] [status] tests: 0/4, fuzzing: 20500/50000, values: [], cov: 5448, corpus: 9, gas/s: 181414130
+[2026-12-25 22:50:26.08] [status] tests: 0/4, fuzzing: 29920/50000, values: [], cov: 5448, corpus: 9, gas/s: 186537284
+[2026-12-25 22:50:29.08] [status] tests: 0/4, fuzzing: 39340/50000, values: [], cov: 5448, corpus: 9, gas/s: 187084006
+[2026-12-25 22:50:32.08] [status] tests: 0/4, fuzzing: 48720/50000, values: [], cov: 5448, corpus: 9, gas/s: 186602539
+[2026-12-25 22:50:32.45] [Worker 2] Test limit reached. Stopping.
+[2026-12-25 22:50:32.51] [Worker 1] Test limit reached. Stopping.
+[2026-12-25 22:50:32.53] [Worker 0] Test limit reached. Stopping.
+[2026-12-25 22:50:32.55] [Worker 3] Test limit reached. Stopping.
+[2026-12-25 22:50:32.55] [status] tests: 0/4, fuzzing: 50000/50000, values: [], cov: 5448, corpus: 9, gas/s: 0
+signVictimSwap(bool,uint256): passing
+executeVictimSwap(): passing
+swapKeepsK(bool,uint256): passing
+AssertionFailed(..): passing
+
+Unique instructions: 5448
+Unique codehashes: 3
+Corpus size: 9
+Seed: 2025
+Total calls: 50000
+
+[2026-12-25 22:50:32.59] Saving test reproducers... Done! (0.000047526s)
+[2026-12-25 22:50:32.59] Saving corpus... Done! (0.000512333s)
+[2026-12-25 22:50:32.59] Saving foundry reproducers... Done! (0.000859339s)
+[2026-12-25 22:50:32.59] Saving coverage... Done! (0.125269709s)
+Code de sortie : 0
+
+=== Lignes couvertes, fichiers EchidnaBase et MiniDEX (* = exécutée, r = revert) ===
+/tmp/w/audit/echidna/contracts/EchidnaBase.sol
+  1 |     | // SPDX-License-Identifier: MIT
+  2 |     | pragma solidity ^0.8.24;
+  3 |     | 
+  4 |     | import {MockToken} from "../../../contracts/mocks/MockToken.sol";
+  5 |     | 
+  6 |     | /// @title EchidnaBase
+  7 |     | /// @notice Propriétés testées par Echidna sur les deux DEX. Un assert faux = propriété violée.
+  8 |     | /// @dev Echidna appelle les fonctions publiques avec des valeurs et un ordre aléatoires.
+  9 |     | /// Ce contrat joue tous les rôles : propriétaire, victime et autres utilisateurs.
+ 10 |     | abstract contract EchidnaBase {
+ 11 | *   |     MockToken internal token = new MockToken();
+ 12 |     | 
+ 13 |     |     // Swap signé par la victime, mais pas encore exécuté (comme dans le mempool)
+ 14 |     |     bool internal pendingIsSale;
+ 15 |     |     uint256 internal pendingAmount;
+ 16 |     |     uint256 internal minAmountOut;
+ 17 |     | 
+ 18 |     |     constructor() payable {}
+ 19 |     | 
+ 20 |     |     receive() external payable {}
+ 21 |     | 
+ 22 |     |     // Fonctions propres à chaque DEX
+ 23 |     |     function _k() internal view virtual returns (uint256);
+ 24 |     |     function _quote(bool isSale, uint256 amount) internal view virtual returns (uint256);
+ 25 |     |     function _swap(bool isSale, uint256 amount, uint256 minOut) internal virtual;
+ 26 |     | 
+ 27 |     |     /// Propriété 1 : le produit x * y ne diminue jamais lors d'un swap
+ 28 | *r  |     function swapKeepsK(bool isSale, uint256 amount) public {
+ 29 | *   |         amount = _bound(isSale, amount);
+ 30 | *   |         uint256 kBefore = _k();
+ 31 | *   |         _swap(isSale, amount, 1);
+ 32 | *   |         assert(_k() >= kBefore);
+ 33 |     |     }
+ 34 |     | 
+ 35 |     |     /// La victime calcule son minimum hors chaîne (tolérance de 1 %), puis signe
+ 36 | *r  |     function signVictimSwap(bool isSale, uint256 amount) public {
+ 37 | *   |         pendingIsSale = isSale;
+ 38 | *   |         pendingAmount = _bound(isSale, amount);
+ 39 | *   |         minAmountOut = (_quote(isSale, pendingAmount) * 99) / 100;
+ 40 |     |     }
+ 41 |     | 
+ 42 |     |     /// Propriété 2 : un swap réussi donne toujours au moins minAmountOut.
+ 43 |     |     /// D'autres swaps ont pu passer entre la signature et l'exécution.
+ 44 | *r  |     function executeVictimSwap() public {
+ 45 | *r  |         require(pendingAmount > 0);
+ 46 | *   |         uint256 amount = pendingAmount;
+ 47 | *   |         pendingAmount = 0;
+ 48 |     | 
+ 49 | *   |         uint256 balanceBefore = _balanceOut(pendingIsSale);
+ 50 | *   |         _swap(pendingIsSale, amount, minAmountOut);
+ 51 | *   |         assert(_balanceOut(pendingIsSale) - balanceBefore >= minAmountOut);
+ 52 |     |     }
+ 53 |     | 
+ 54 |     |     // Entre 1 et 21 ETH, ou entre 1 et 20 001 jetons
+ 55 | *   |     function _bound(bool isSale, uint256 amount) internal pure returns (uint256) {
+ 56 | *   |         return 1 ether + (amount % (isSale ? 20000 ether : 20 ether));
+ 57 |     |     }
+ 58 |     | 
+ 59 |     |     // Solde réel de la monnaie reçue
+ 60 | *   |     function _balanceOut(bool isSale) internal view returns (uint256) {
+ 61 | *   |         return isSale ? address(this).balance : token.balanceOf(address(this));
+ 62 |     |     }
+ 63 |     | }
+ 64 |     | 
+
+/tmp/w/contracts/secure/MiniDEXSecure.sol
+   1 |     | // SPDX-License-Identifier: MIT
+   2 |     | pragma solidity ^0.8.24;
+   3 |     | 
+   4 |     | import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
+   5 |     | import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
+   6 |     | import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
+   7 |     | import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
+   8 |     | 
+   9 |     | /// @title MiniDEXSecure
+  10 |     | /// @notice Petit AMM ETH/token : x * y = k, avec 0,3 % de frais.
+  11 |     | /// @dev Chaque swap exige un minAmountOut et une deadline.
+  12 |     | /// Limite : minAmountOut borne la perte, mais ne supprime pas le front-running. Si le prix
+  13 |     | /// bouge trop, le swap est annulé et l'utilisateur paie quand même le gas.
+  14 |     | /// Simplification : pas de parts de liquidité ni de retrait. Seul le propriétaire
+  15 |     | /// ajoute donc de la liquidité, pour qu'un utilisateur ne perde pas ses fonds.
+  16 | *   | contract MiniDEXSecure is Ownable, ReentrancyGuard {
+  17 |     |     using SafeERC20 for IERC20;
+  18 |     | 
+  19 |     |     IERC20 public immutable token;
+  20 |     | 
+  21 |     |     // Réserves suivies par le contrat : un envoi direct de jetons ne change pas le prix
+  22 | *   |     uint256 public reserveEth;
+  23 | *   |     uint256 public reserveToken;
+  24 |     | 
+  25 |     |     event LiquidityAdded(uint256 ethAmount, uint256 tokenAmount);
+  26 |     |     event SwapEthForToken(address indexed user, uint256 ethIn, uint256 tokenOut);
+  27 |     |     event SwapTokenForEth(address indexed user, uint256 tokenIn, uint256 ethOut);
+  28 |     | 
+  29 | *   |     constructor(address _token) Ownable(msg.sender) {
+  30 | *   |         require(_token != address(0), "Token invalide");
+  31 | *   |         token = IERC20(_token);
+  32 |     |     }
+  33 |     | 
+  34 |     |     /// @notice Ajoute de la liquidité. Le premier dépôt fixe le prix.
+  35 |     |     /// @param maxTokenAmount quantité maximale de jetons à déposer
+  36 |     |     /// @return tokenAmount quantité de jetons réellement déposée
+  37 | *   |     function addLiquidity(uint256 maxTokenAmount)
+  38 |     |         external
+  39 |     |         payable
+  40 |     |         onlyOwner
+  41 |     |         nonReentrant
+  42 | *   |         returns (uint256 tokenAmount)
+  43 |     |     {
+  44 | *   |         require(msg.value > 0 && maxTokenAmount > 0, "Montant nul");
+  45 |     | 
+  46 | *   |         tokenAmount = maxTokenAmount;
+  47 | *   |         if (reserveEth > 0) {
+  48 |     |             // Dépôts suivants : on garde la même proportion, donc le même prix
+  49 |     |             tokenAmount = (msg.value * reserveToken) / reserveEth;
+  50 |     |             require(tokenAmount > 0, "Montant trop faible");
+  51 |     |             require(tokenAmount <= maxTokenAmount, "Pas assez de tokens");
+  52 |     |         }
+  53 |     | 
+  54 | *   |         reserveEth += msg.value;
+  55 | *   |         reserveToken += tokenAmount;
+  56 | *   |         emit LiquidityAdded(msg.value, tokenAmount);
+  57 |     | 
+  58 | *   |         token.safeTransferFrom(msg.sender, address(this), tokenAmount);
+  59 |     |     }
+  60 |     | 
+  61 |     |     /// @notice Échange l'ETH envoyé contre des jetons.
+  62 |     |     /// @param minAmountOut minimum accepté, calculé HORS CHAÎNE avant l'envoi. Le calculer
+  63 |     |     /// dans la même transaction ne protège pas : il suivrait le prix déjà manipulé.
+  64 |     |     /// @param deadline date limite d'exécution (timestamp Unix)
+  65 | *   |     function swapEthForToken(uint256 minAmountOut, uint256 deadline)
+  66 |     |         external
+  67 |     |         payable
+  68 |     |         nonReentrant
+  69 | *   |         returns (uint256 amountOut)
+  70 |     |     {
+  71 |     |         // CORRECTION : une transaction restée trop longtemps en attente est refusée
+  72 | *   |         require(block.timestamp <= deadline, "Deadline depassee");
+  73 | *   |         require(minAmountOut > 0, "minAmountOut requis");
+  74 |     | 
+  75 | *   |         amountOut = getAmountOut(msg.value, reserveEth, reserveToken);
+  76 |     |         // CORRECTION : le swap est annulé si le prix est devenu trop mauvais
+  77 | *   |         require(amountOut >= minAmountOut, "Slippage trop eleve");
+  78 |     | 
+  79 |     |         // Effects
+  80 | *   |         reserveEth += msg.value;
+  81 | *   |         reserveToken -= amountOut;
+  82 | *   |         emit SwapEthForToken(msg.sender, msg.value, amountOut);
+  83 |     | 
+  84 |     |         // Interactions
+  85 | *   |         token.safeTransfer(msg.sender, amountOut);
+  86 |     |     }
+  87 |     | 
+  88 |     |     /// @notice Échange des jetons contre de l'ETH. Demande un approve préalable.
+  89 |     |     /// @param minAmountOut minimum accepté, calculé HORS CHAÎNE avant l'envoi. Le calculer
+  90 |     |     /// dans la même transaction ne protège pas : il suivrait le prix déjà manipulé.
+  91 |     |     /// @param deadline date limite d'exécution (timestamp Unix)
+  92 | *   |     function swapTokenForEth(uint256 tokenIn, uint256 minAmountOut, uint256 deadline)
+  93 |     |         external
+  94 |     |         nonReentrant
+  95 | *   |         returns (uint256 amountOut)
+  96 | *   |     {
+  97 |     |         // CORRECTION : une transaction restée trop longtemps en attente est refusée
+  98 | *   |         require(block.timestamp <= deadline, "Deadline depassee");
+  99 | *   |         require(minAmountOut > 0, "minAmountOut requis");
+ 100 |     | 
+ 101 | *   |         amountOut = getAmountOut(tokenIn, reserveToken, reserveEth);
+ 102 |     |         // CORRECTION : le swap est annulé si le prix est devenu trop mauvais
+ 103 | *   |         require(amountOut >= minAmountOut, "Slippage trop eleve");
+ 104 |     | 
+ 105 |     |         // Effects
+ 106 | *   |         reserveToken += tokenIn;
+ 107 | *   |         reserveEth -= amountOut;
+ 108 | *   |         emit SwapTokenForEth(msg.sender, tokenIn, amountOut);
+ 109 |     | 
+ 110 |     |         // Interactions : on reçoit les jetons, puis on envoie l'ETH
+ 111 | *   |         token.safeTransferFrom(msg.sender, address(this), tokenIn);
+ 112 | *   |         (bool success, ) = msg.sender.call{value: amountOut}("");
+ 113 | *   |         require(success, "Envoi ETH echoue");
+ 114 |     |     }
+ 115 |     | 
+ 116 |     |     /// @notice Calcule le montant reçu, après 0,3 % de frais.
+ 117 |     |     /// @dev Vient de (x + dx * 0,997) * (y - dy) = x * y
+ 118 | *   |     function getAmountOut(uint256 amountIn, uint256 reserveIn, uint256 reserveOut)
+ 119 |     |         public
+ 120 |     |         pure
+ 121 | *   |         returns (uint256)
+ 122 |     |     {
+ 123 | *   |         require(amountIn > 0, "Montant nul");
+ 124 | *   |         require(reserveIn > 0 && reserveOut > 0, "Pas de liquidite");
+ 125 |     | 
+ 126 | *   |         uint256 amountInWithFee = amountIn * 997; // 1000 - 3 = 0,3 % de frais
+ 127 | *   |         return (amountInWithFee * reserveOut) / (reserveIn * 1000 + amountInWithFee);
+ 128 |     |     }
+ 129 |     | }
+ 130 |     | 
+
+/tmp/w/contracts/vulnerable/MiniDEXVulnerable.sol
+   1 |     | // SPDX-License-Identifier: MIT
+   2 |     | pragma solidity ^0.8.24;
+   3 |     | 
+   4 |     | import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
+   5 |     | import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
+   6 |     | import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
+   7 |     | import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
+   8 |     | 
+   9 |     | /// @title MiniDEXVulnerable
+  10 |     | /// @notice Petit AMM ETH/token : x * y = k, avec 0,3 % de frais.
+  11 |     | /// @dev Contrat volontairement vulnérable au front-running. Usage local uniquement.
+  12 |     | /// Simplification : pas de parts de liquidité ni de retrait. Seul le propriétaire
+  13 |     | /// ajoute donc de la liquidité, pour qu'un utilisateur ne perde pas ses fonds.
+  14 |     | contract MiniDEXVulnerable is Ownable, ReentrancyGuard {
+  15 |     |     using SafeERC20 for IERC20;
+  16 |     | 
+  17 |     |     IERC20 public immutable token;
+  18 |     | 
+  19 |     |     // Réserves suivies par le contrat : un envoi direct de jetons ne change pas le prix
+  20 |     |     uint256 public reserveEth;
+  21 |     |     uint256 public reserveToken;
+  22 |     | 
+  23 |     |     event LiquidityAdded(uint256 ethAmount, uint256 tokenAmount);
+  24 |     |     event SwapEthForToken(address indexed user, uint256 ethIn, uint256 tokenOut);
+  25 |     |     event SwapTokenForEth(address indexed user, uint256 tokenIn, uint256 ethOut);
+  26 |     | 
+  27 |     |     constructor(address _token) Ownable(msg.sender) {
+  28 |     |         require(_token != address(0), "Token invalide");
+  29 |     |         token = IERC20(_token);
+  30 |     |     }
+  31 |     | 
+  32 |     |     /// @notice Ajoute de la liquidité. Le premier dépôt fixe le prix.
+  33 |     |     /// @param maxTokenAmount quantité maximale de jetons à déposer
+  34 |     |     /// @return tokenAmount quantité de jetons réellement déposée
+  35 |     |     function addLiquidity(uint256 maxTokenAmount)
+  36 |     |         external
+  37 |     |         payable
+  38 |     |         onlyOwner
+  39 |     |         nonReentrant
+  40 |     |         returns (uint256 tokenAmount)
+  41 |     |     {
+  42 |     |         require(msg.value > 0 && maxTokenAmount > 0, "Montant nul");
+  43 |     | 
+  44 |     |         tokenAmount = maxTokenAmount;
+  45 |     |         if (reserveEth > 0) {
+  46 |     |             // Dépôts suivants : on garde la même proportion, donc le même prix
+  47 |     |             tokenAmount = (msg.value * reserveToken) / reserveEth;
+  48 |     |             require(tokenAmount > 0, "Montant trop faible");
+  49 |     |             require(tokenAmount <= maxTokenAmount, "Pas assez de tokens");
+  50 |     |         }
+  51 |     | 
+  52 |     |         reserveEth += msg.value;
+  53 |     |         reserveToken += tokenAmount;
+  54 |     |         emit LiquidityAdded(msg.value, tokenAmount);
+  55 |     | 
+  56 |     |         token.safeTransferFrom(msg.sender, address(this), tokenAmount);
+  57 |     |     }
+  58 |     | 
+  59 |     |     /// @notice Échange l'ETH envoyé contre des jetons.
+  60 |     |     // VULNERABLE : aucun paramètre minAmountOut (pas de protection contre le slippage)
+  61 |     |     // VULNERABLE : aucun paramètre deadline (la transaction peut être exécutée très tard)
+  62 |     |     function swapEthForToken() external payable nonReentrant returns (uint256 amountOut) {
+  63 |     |         // VULNERABLE : le prix dépend des réserves au moment de l'exécution.
+  64 |     |         // Un attaquant qui passe avant change ce prix.
+  65 |     |         amountOut = getAmountOut(msg.value, reserveEth, reserveToken);
+  66 |     |         require(amountOut > 0, "Montant trop faible");
+  67 |     | 
+  68 |     |         // Effects
+  69 |     |         reserveEth += msg.value;
+  70 |     |         reserveToken -= amountOut;
+  71 |     |         emit SwapEthForToken(msg.sender, msg.value, amountOut);
+  72 |     | 
+  73 |     |         // Interactions
+  74 |     |         token.safeTransfer(msg.sender, amountOut);
+  75 |     |     }
+  76 |     | 
+  77 |     |     /// @notice Échange des jetons contre de l'ETH. Demande un approve préalable.
+  78 |     |     // VULNERABLE : aucun paramètre minAmountOut (pas de protection contre le slippage)
+  79 |     |     // VULNERABLE : aucun paramètre deadline (la transaction peut être exécutée très tard)
+  80 |     |     function swapTokenForEth(uint256 tokenIn) external nonReentrant returns (uint256 amountOut) {
+  81 |     |         // VULNERABLE : le prix dépend des réserves au moment de l'exécution.
+  82 |     |         amountOut = getAmountOut(tokenIn, reserveToken, reserveEth);
+  83 |     |         require(amountOut > 0, "Montant trop faible");
+  84 |     | 
+  85 |     |         // Effects
+  86 |     |         reserveToken += tokenIn;
+  87 |     |         reserveEth -= amountOut;
+  88 |     |         emit SwapTokenForEth(msg.sender, tokenIn, amountOut);
+  89 |     | 
+  90 |     |         // Interactions : on reçoit les jetons, puis on envoie l'ETH
+  91 |     |         token.safeTransferFrom(msg.sender, address(this), tokenIn);
+  92 |     |         (bool success, ) = msg.sender.call{value: amountOut}("");
+  93 |     |         require(success, "Envoi ETH echoue");
+  94 |     |     }
+  95 |     | 
+  96 |     |     /// @notice Calcule le montant reçu, après 0,3 % de frais.
+  97 |     |     /// @dev Vient de (x + dx * 0,997) * (y - dy) = x * y
+  98 |     |     function getAmountOut(uint256 amountIn, uint256 reserveIn, uint256 reserveOut)
+  99 |     |         public
+ 100 |     |         pure
+ 101 |     |         returns (uint256)
+ 102 |     |     {
+ 103 |     |         require(amountIn > 0, "Montant nul");
+ 104 |     |         require(reserveIn > 0 && reserveOut > 0, "Pas de liquidite");
+ 105 |     | 
+ 106 |     |         uint256 amountInWithFee = amountIn * 997; // 1000 - 3 = 0,3 % de frais
+ 107 |     |         return (amountInWithFee * reserveOut) / (reserveIn * 1000 + amountInWithFee);
+ 108 |     |     }
+ 109 |     | }
+ 110 |     | 
+

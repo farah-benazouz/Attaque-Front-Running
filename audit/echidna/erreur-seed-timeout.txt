@@ -1,0 +1,6 @@
+Commande (dans ghcr.io/crytic/echidna/echidna:v2.4.0) : echidna . --contract EchidnaSecure --config echidna.yaml --corpus-dir /tmp/corpus --crytic-args '--compile-force-framework hardhat --hardhat-ignore-compile --hardhat-artifacts-directory artifacts --hardhat-cache-directory cache'
+Cannot use seed with timeout: timeout makes runs non-deterministic. Use testLimit (--test-limit) instead.
+Code de sortie : 1
+
+=== Lignes couvertes (extrait : fichiers Echidna et MiniDEX) ===
+cat: '/tmp/corpus/covered*.txt': No such file or directory

@@ -1,0 +1,28 @@
+Commande : slither . --exclude-dependencies --filter-paths node_modules --json <fichier temporaire, copié ensuite dans audit/slither.json>
+
+Detector: timestamp
+MiniDEXSecure.swapEthForToken(uint256,uint256) (contracts/secure/MiniDEXSecure.sol#65-86) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(block.timestamp <= deadline,Deadline depassee) (contracts/secure/MiniDEXSecure.sol#72)
+MiniDEXSecure.swapTokenForEth(uint256,uint256,uint256) (contracts/secure/MiniDEXSecure.sol#92-114) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(block.timestamp <= deadline,Deadline depassee) (contracts/secure/MiniDEXSecure.sol#98)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+
+Detector: low-level-calls
+Low level call in MiniDEXSecure.swapTokenForEth(uint256,uint256,uint256) (contracts/secure/MiniDEXSecure.sol#92-114):
+	- (success,None) = msg.sender.call{value: amountOut}() (contracts/secure/MiniDEXSecure.sol#112)
+Low level call in PuzzleSecure.reveal(string,bytes32) (contracts/secure/PuzzleSecure.sol#39-62):
+	- (success,None) = msg.sender.call{value: amount}() (contracts/secure/PuzzleSecure.sol#60)
+Low level call in PuzzleWeakCommit.reveal(string,bytes32) (contracts/secure/PuzzleWeakCommit.sol#35-57):
+	- (success,None) = msg.sender.call{value: amount}() (contracts/secure/PuzzleWeakCommit.sol#55)
+Low level call in MiniDEXVulnerable.swapTokenForEth(uint256) (contracts/vulnerable/MiniDEXVulnerable.sol#80-94):
+	- (success,None) = msg.sender.call{value: amountOut}() (contracts/vulnerable/MiniDEXVulnerable.sol#92)
+Low level call in PuzzleVulnerable.solve(string) (contracts/vulnerable/PuzzleVulnerable.sol#25-42):
+	- (success,None) = msg.sender.call{value: amount}() (contracts/vulnerable/PuzzleVulnerable.sol#40)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+. analyzed (19 contracts with 102 detectors), 7 result(s) found
+'npx hardhat clean' running (wd: G:\Attaque Front-Running)
+'npx hardhat clean --global' running (wd: G:\Attaque Front-Running)
+'npx hardhat compile --force' running (wd: G:\Attaque Front-Running)
+Code de sortie : 127
